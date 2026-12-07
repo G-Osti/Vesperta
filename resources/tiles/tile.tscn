@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://n4idm5hgacqx"]
+
+[ext_resource type="Texture2D" uid="uid://bsbklsjv8i3kn" path="res://sprites/tiles/TileBlock.png" id="1_ahflo"]
+
+[node name="Tile" type="Node2D" unique_id=508742323]
+y_sort_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2035061516]
+texture = ExtResource("1_ahflo")
+centered = false
+offset = Vector2(-16, -7.5)

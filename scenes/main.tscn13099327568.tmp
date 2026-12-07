@@ -1,0 +1,414 @@
+[gd_scene format=4 uid="uid://d04abbrmqlebw"]
+
+[ext_resource type="Script" uid="uid://cxd4jsksigtbn" path="res://codes/main.gd" id="1_tbgi4"]
+[ext_resource type="TileSet" uid="uid://b68aqy366mjf0" path="res://resources/tilesets/base_arena_tiles.tres" id="2_tefeu"]
+[ext_resource type="PackedScene" uid="uid://csera0yt76g0g" path="res://scenes/turn.tscn" id="3_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://c1fj3vjh1o8o2" path="res://scenes/condition.tscn" id="4_tipki"]
+[ext_resource type="PackedScene" uid="uid://belpb2iexebj" path="res://scenes/action.tscn" id="5_85g3d"]
+
+[node name="Main" type="Node" unique_id=854831176]
+script = ExtResource("1_tbgi4")
+
+[node name="Arena" type="Node2D" parent="." unique_id=1680829501]
+unique_name_in_owner = true
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Arena" unique_id=440477859]
+y_sort_enabled = true
+position = Vector2(255, 37.5)
+tile_map_data = PackedByteArray("AADz/wAAAAAAAAAAAQDz/wEAAAAAAAAAAQDz/wIAAAAAAAAAAQDz/wMAAAAAAAAAAQDz/wQAAAAAAAAAAQDz/wUAAAAAAAAAAQDz/wYAAAAAAAAAAQDz/wcAAAAAAAAAAQDz/wgAAAAAAAAAAQDz/wkAAAAAAAAAAQDz/woAAAAAAAAAAQDz/wsAAAAAAAAAAQDz/wwAAAAAAAAAAQDz/w0AAAAAAAAAAQD0/wAAAAAAAAAAAQD0/wEAAAAAAAAAAQD0/wIAAAAAAAAAAQD0/wMAAAAAAAAAAQD0/wQAAAAAAAAAAQD0/wUAAAAAAAAAAQD0/wYAAAAAAAAAAQD0/wcAAAAAAAAAAQD0/wgAAAAAAAAAAQD0/wkAAAAAAAAAAQD0/woAAAAAAAAAAQD0/wsAAAAAAAAAAQD0/wwAAAAAAAAAAQD0/w0AAAAAAAAAAQD1/wAAAAAAAAAAAQD1/wEAAAAAAAAAAQD1/wIAAAAAAAAAAQD1/wMAAAAAAAAAAQD1/wQAAAAAAAAAAQD1/wUAAAAAAAAAAQD1/wYAAAAAAAAAAQD1/wcAAAAAAAAAAQD1/wgAAAAAAAAAAQD1/wkAAAAAAAAAAQD1/woAAAAAAAAAAQD1/wsAAAAAAAAAAQD1/wwAAAAAAAAAAQD1/w0AAAAAAAAAAQD2/wAAAAAAAAAAAQD2/wEAAAAAAAAAAQD2/wIAAAAAAAAAAQD2/wMAAAAAAAAAAQD2/wQAAAAAAAAAAQD2/wUAAAAAAAAAAQD2/wYAAAAAAAAAAQD2/wcAAAAAAAAAAQD2/wgAAAAAAAAAAQD2/wkAAAAAAAAAAQD2/woAAAAAAAAAAQD2/wsAAAAAAAAAAQD2/wwAAAAAAAAAAQD2/w0AAAAAAAAAAQD3/wAAAAAAAAAAAQD3/wEAAAAAAAAAAQD3/wIAAAAAAAAAAQD3/wMAAAAAAAAAAQD3/wQAAAAAAAAAAQD3/wUAAAAAAAAAAQD3/wYAAAAAAAAAAQD3/wcAAAAAAAAAAQD3/wgAAAAAAAAAAQD3/wkAAAAAAAAAAQD3/woAAAAAAAAAAQD3/wsAAAAAAAAAAQD3/wwAAAAAAAAAAQD3/w0AAAAAAAAAAQD4/wAAAAAAAAAAAQD4/wEAAAAAAAAAAQD4/wIAAAAAAAAAAQD4/wMAAAAAAAAAAQD4/wQAAAAAAAAAAQD4/wUAAAAAAAAAAQD4/wYAAAAAAAAAAQD4/wcAAAAAAAAAAQD4/wgAAAAAAAAAAQD4/wkAAAAAAAAAAQD4/woAAAAAAAAAAQD4/wsAAAAAAAAAAQD4/wwAAAAAAAAAAQD4/w0AAAAAAAAAAQD5/wAAAAAAAAAAAQD5/wEAAAAAAAAAAQD5/wIAAAAAAAAAAQD5/wMAAAAAAAAAAQD5/wQAAAAAAAAAAQD5/wUAAAAAAAAAAQD5/wYAAAAAAAAAAQD5/wcAAAAAAAAAAQD5/wgAAAAAAAAAAQD5/wkAAAAAAAAAAQD5/woAAAAAAAAAAQD5/wsAAAAAAAAAAQD5/wwAAAAAAAAAAQD5/w0AAAAAAAAAAQD6/wAAAAAAAAAAAQD6/wEAAAAAAAAAAQD6/wIAAAAAAAAAAQD6/wMAAAAAAAAAAQD6/wQAAAAAAAAAAQD6/wUAAAAAAAAAAQD6/wYAAAAAAAAAAQD6/wcAAAAAAAAAAQD6/wgAAAAAAAAAAQD6/wkAAAAAAAAAAQD6/woAAAAAAAAAAQD6/wsAAAAAAAAAAQD6/wwAAAAAAAAAAQD6/w0AAAAAAAAAAQD7/wAAAAAAAAAAAQD7/wEAAAAAAAAAAQD7/wIAAAAAAAAAAQD7/wMAAAAAAAAAAQD7/wQAAAAAAAAAAQD7/wUAAAAAAAAAAQD7/wYAAAAAAAAAAQD7/wcAAAAAAAAAAQD7/wgAAAAAAAAAAQD7/wkAAAAAAAAAAQD7/woAAAAAAAAAAQD7/wsAAAAAAAAAAQD7/wwAAAAAAAAAAQD7/w0AAAAAAAAAAQD8/wAAAAAAAAAAAQD8/wEAAAAAAAAAAQD8/wIAAAAAAAAAAQD8/wMAAAAAAAAAAQD8/wQAAAAAAAAAAQD8/wUAAAAAAAAAAQD8/wYAAAAAAAAAAQD8/wcAAAAAAAAAAQD8/wgAAAAAAAAAAQD8/wkAAAAAAAAAAQD8/woAAAAAAAAAAQD8/wsAAAAAAAAAAQD8/wwAAAAAAAAAAQD8/w0AAAAAAAAAAQD9/wAAAAAAAAAAAQD9/wEAAAAAAAAAAQD9/wIAAAAAAAAAAQD9/wMAAAAAAAAAAQD9/wQAAAAAAAAAAQD9/wUAAAAAAAAAAQD9/wYAAAAAAAAAAQD9/wcAAAAAAAAAAQD9/wgAAAAAAAAAAQD9/wkAAAAAAAAAAQD9/woAAAAAAAAAAQD9/wsAAAAAAAAAAQD9/wwAAAAAAAAAAQD9/w0AAAAAAAAAAQD+/wAAAAAAAAAAAQD+/wEAAAAAAAAAAQD+/wIAAAAAAAAAAQD+/wMAAAAAAAAAAQD+/wQAAAAAAAAAAQD+/wUAAAAAAAAAAQD+/wYAAAAAAAAAAQD+/wcAAAAAAAAAAQD+/wgAAAAAAAAAAQD+/wkAAAAAAAAAAQD+/woAAAAAAAAAAQD+/wsAAAAAAAAAAQD+/wwAAAAAAAAAAQD+/w0AAAAAAAAAAQD//wAAAAAAAAAAAQD//wEAAAAAAAAAAQD//wIAAAAAAAAAAQD//wMAAAAAAAAAAQD//wQAAAAAAAAAAQD//wUAAAAAAAAAAQD//wYAAAAAAAAAAQD//wcAAAAAAAAAAQD//wgAAAAAAAAAAQD//wkAAAAAAAAAAQD//woAAAAAAAAAAQD//wsAAAAAAAAAAQD//wwAAAAAAAAAAQD//w0AAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAAQAAAAIAAAAAAAAAAQAAAAMAAAAAAAAAAQAAAAQAAAAAAAAAAQAAAAUAAAAAAAAAAQAAAAYAAAAAAAAAAQAAAAcAAAAAAAAAAQAAAAgAAAAAAAAAAQAAAAkAAAAAAAAAAQAAAAoAAAAAAAAAAQAAAAsAAAAAAAAAAQAAAAwAAAAAAAAAAQAAAA0AAAAAAAAAAQA=")
+tile_set = ExtResource("2_tefeu")
+
+[node name="Interface" type="Control" parent="." unique_id=1601824181]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Turns" type="Control" parent="Interface" unique_id=1290495614]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 250.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Interface/Turns" unique_id=1428251213]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 73.0
+offset_bottom = 220.0
+
+[node name="Row" type="Control" parent="Interface/Turns/HBoxContainer" unique_id=606370555]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+
+[node name="TextureRect" type="ColorRect" parent="Interface/Turns/HBoxContainer/Row" unique_id=158151411]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_right = 12.0
+offset_bottom = 220.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 0.57254905)
+
+[node name="Label" type="Label" parent="Interface/Turns/HBoxContainer/Row/TextureRect" unique_id=1169833296]
+layout_mode = 0
+offset_top = 96.0
+offset_right = 54.0
+offset_bottom = 119.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 8
+text = "Turnos"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Interface/Turns/HBoxContainer/Row/TextureRect" unique_id=1699786202]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 2.0
+offset_right = 26.0
+offset_bottom = 210.0
+theme_override_constants/separation = 2
+
+[node name="Turn" parent="Interface/Turns/HBoxContainer/Row/TextureRect/VBoxContainer" unique_id=52837796 instance=ExtResource("3_o6xl0")]
+layout_mode = 2
+
+[node name="Turn2" parent="Interface/Turns/HBoxContainer/Row/TextureRect/VBoxContainer" unique_id=2025734484 instance=ExtResource("3_o6xl0")]
+layout_mode = 2
+
+[node name="Turn3" parent="Interface/Turns/HBoxContainer/Row/TextureRect/VBoxContainer" unique_id=228141999 instance=ExtResource("3_o6xl0")]
+layout_mode = 2
+
+[node name="Turn4" parent="Interface/Turns/HBoxContainer/Row/TextureRect/VBoxContainer" unique_id=1413490449 instance=ExtResource("3_o6xl0")]
+layout_mode = 2
+
+[node name="Turn5" parent="Interface/Turns/HBoxContainer/Row/TextureRect/VBoxContainer" unique_id=343877744 instance=ExtResource("3_o6xl0")]
+layout_mode = 2
+
+[node name="Turn6" parent="Interface/Turns/HBoxContainer/Row/TextureRect/VBoxContainer" unique_id=632191157 instance=ExtResource("3_o6xl0")]
+layout_mode = 2
+
+[node name="Turn7" parent="Interface/Turns/HBoxContainer/Row/TextureRect/VBoxContainer" unique_id=1535674034 instance=ExtResource("3_o6xl0")]
+layout_mode = 2
+
+[node name="Row2" type="Control" parent="Interface/Turns/HBoxContainer" unique_id=114337098]
+visible = false
+modulate = Color(1, 1, 1, 0.78431374)
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+
+[node name="TextureRect" type="ColorRect" parent="Interface/Turns/HBoxContainer/Row2" unique_id=1796578134]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_right = 12.0
+offset_bottom = 220.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 0.57254905)
+
+[node name="Label" type="Label" parent="Interface/Turns/HBoxContainer/Row2/TextureRect" unique_id=1880929264]
+layout_mode = 0
+offset_top = 96.0
+offset_right = 54.0
+offset_bottom = 119.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 8
+text = "Turnos"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Interface/Turns/HBoxContainer/Row2/TextureRect" unique_id=1372926022]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 2.0
+offset_right = 26.0
+offset_bottom = 210.0
+theme_override_constants/separation = 2
+
+[node name="Turn" parent="Interface/Turns/HBoxContainer/Row2/TextureRect/VBoxContainer" unique_id=263973214 instance=ExtResource("3_o6xl0")]
+layout_mode = 2
+
+[node name="Turn2" parent="Interface/Turns/HBoxContainer/Row2/TextureRect/VBoxContainer" unique_id=1786615001 instance=ExtResource("3_o6xl0")]
+layout_mode = 2
+
+[node name="Turn3" parent="Interface/Turns/HBoxContainer/Row2/TextureRect/VBoxContainer" unique_id=1363126739 instance=ExtResource("3_o6xl0")]
+layout_mode = 2
+
+[node name="Turn4" parent="Interface/Turns/HBoxContainer/Row2/TextureRect/VBoxContainer" unique_id=1979094676 instance=ExtResource("3_o6xl0")]
+layout_mode = 2
+
+[node name="Turn5" parent="Interface/Turns/HBoxContainer/Row2/TextureRect/VBoxContainer" unique_id=1386304771 instance=ExtResource("3_o6xl0")]
+layout_mode = 2
+
+[node name="Turn6" parent="Interface/Turns/HBoxContainer/Row2/TextureRect/VBoxContainer" unique_id=2052226842 instance=ExtResource("3_o6xl0")]
+layout_mode = 2
+
+[node name="Turn7" parent="Interface/Turns/HBoxContainer/Row2/TextureRect/VBoxContainer" unique_id=398394332 instance=ExtResource("3_o6xl0")]
+layout_mode = 2
+
+[node name="ActiveCharacter" type="Control" parent="Interface" unique_id=2132985757]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -44.0
+offset_right = 222.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Interface/ActiveCharacter" unique_id=1238866467]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -42.0
+offset_right = 272.0
+offset_bottom = -2.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+theme_override_constants/separation = 0
+
+[node name="Portrait" type="Control" parent="Interface/ActiveCharacter/HBoxContainer" unique_id=1498418049]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="TextureRect" type="ColorRect" parent="Interface/ActiveCharacter/HBoxContainer/Portrait" unique_id=802589256]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -36.0
+offset_right = 36.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+color = Color(0.16744, 0.0756, 0.21, 1)
+
+[node name="TextureRect2" type="ColorRect" parent="Interface/ActiveCharacter/HBoxContainer/Portrait/TextureRect" unique_id=54212609]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0, 1)
+color = Color(0.44705883, 0.2, 0.56078434, 1)
+
+[node name="Label" type="Label" parent="Interface/ActiveCharacter/HBoxContainer/Portrait/TextureRect/TextureRect2" unique_id=522864739]
+layout_mode = 0
+offset_right = 54.0
+offset_bottom = 23.0
+pivot_offset_ratio = Vector2(0, 1)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 8
+text = "Retrato"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Interface/ActiveCharacter/HBoxContainer" unique_id=846596338]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="Conditions" type="Control" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer" unique_id=420256887]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions" unique_id=1739957918]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -8.0
+offset_right = 182.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+theme_override_constants/separation = 2
+
+[node name="Condition" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=686233638 instance=ExtResource("4_tipki")]
+layout_mode = 2
+
+[node name="Condition2" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=228727108 instance=ExtResource("4_tipki")]
+layout_mode = 2
+
+[node name="Condition3" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=1837639885 instance=ExtResource("4_tipki")]
+layout_mode = 2
+
+[node name="Condition4" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=1072112865 instance=ExtResource("4_tipki")]
+layout_mode = 2
+
+[node name="Condition5" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=44098532 instance=ExtResource("4_tipki")]
+layout_mode = 2
+
+[node name="Condition6" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=1458018427 instance=ExtResource("4_tipki")]
+layout_mode = 2
+
+[node name="Condition7" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=1733993308 instance=ExtResource("4_tipki")]
+layout_mode = 2
+
+[node name="Condition8" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=300986863 instance=ExtResource("4_tipki")]
+layout_mode = 2
+
+[node name="Condition9" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=913517077 instance=ExtResource("4_tipki")]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions" unique_id=64069796]
+layout_mode = 0
+offset_left = 18.0
+offset_top = -2.0
+offset_right = 72.0
+offset_bottom = 21.0
+pivot_offset_ratio = Vector2(0, 1)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 8
+text = "Condições"
+
+[node name="Life" type="Control" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer" unique_id=1323176747]
+custom_minimum_size = Vector2(182, 4)
+layout_mode = 2
+
+[node name="TextureProgressBar" type="ProgressBar" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Life" unique_id=1576708964]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+value = 100.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Life" unique_id=429390552]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -5.0
+offset_right = 56.0
+offset_bottom = 18.0
+pivot_offset_ratio = Vector2(0, 1)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 8
+text = "Vida"
+
+[node name="Actions" type="Control" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer" unique_id=1474578912]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="TextureRect" type="ColorRect" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions" unique_id=838259834]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -28.0
+offset_right = 182.0
+grow_vertical = 0
+pivot_offset = Vector2(0, 28)
+pivot_offset_ratio = Vector2(0, 1)
+color = Color(0, 0, 0, 0.57254905)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions/TextureRect" unique_id=432188951]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -28.0
+offset_right = 182.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+theme_override_constants/separation = 2
+
+[node name="Action" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions/TextureRect/HBoxContainer" unique_id=1314392458 instance=ExtResource("5_85g3d")]
+layout_mode = 2
+
+[node name="Action2" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions/TextureRect/HBoxContainer" unique_id=1400332681 instance=ExtResource("5_85g3d")]
+layout_mode = 2
+
+[node name="Action3" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions/TextureRect/HBoxContainer" unique_id=741481236 instance=ExtResource("5_85g3d")]
+layout_mode = 2
+
+[node name="Action4" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions/TextureRect/HBoxContainer" unique_id=1366381851 instance=ExtResource("5_85g3d")]
+layout_mode = 2
+
+[node name="Action5" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions/TextureRect/HBoxContainer" unique_id=1768973816 instance=ExtResource("5_85g3d")]
+layout_mode = 2
+
+[node name="Action6" parent="Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions/TextureRect/HBoxContainer" unique_id=730530202 instance=ExtResource("5_85g3d")]
+layout_mode = 2
+
+[node name="GeneralActions" type="Control" parent="Interface" unique_id=1217930551]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -94.0
+offset_top = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(1, 1)
+
+[node name="Actions" type="Control" parent="Interface/GeneralActions" unique_id=771695179]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -30.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(1, 1)
+
+[node name="TextureRect" type="ColorRect" parent="Interface/GeneralActions/Actions" unique_id=478739393]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -92.0
+offset_top = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(1, 1)
+color = Color(0, 0, 0, 0.57254905)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Interface/GeneralActions/Actions/TextureRect" unique_id=862411956]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -90.0
+offset_top = -28.0
+offset_right = -2.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="Action" parent="Interface/GeneralActions/Actions/TextureRect/HBoxContainer" unique_id=1812323675 instance=ExtResource("5_85g3d")]
+layout_mode = 2
+
+[node name="Action2" parent="Interface/GeneralActions/Actions/TextureRect/HBoxContainer" unique_id=493984106 instance=ExtResource("5_85g3d")]
+layout_mode = 2
+
+[node name="Action3" parent="Interface/GeneralActions/Actions/TextureRect/HBoxContainer" unique_id=188575327 instance=ExtResource("5_85g3d")]
+layout_mode = 2

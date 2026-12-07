@@ -1,1 +1,15 @@
-Node
+SubViewportContainer
+SubViewport
+Control
+HBoxContainer
+BoxContainer
+ProgressBar
+VBoxContainer
+GraphEdit
+Panel
+Label
+TextureProgressBar
+ColorRect
+TextureRect
+Sprite2D
+Node2D

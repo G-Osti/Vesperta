@@ -1,0 +1,13 @@
+[gd_resource type="TileSet" format=3 uid="uid://b68aqy366mjf0"]
+
+[ext_resource type="PackedScene" uid="uid://n4idm5hgacqx" path="res://resources/tiles/tile.tscn" id="1_xgmys"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_p63p1"]
+resource_name = "Base Arena Tiles"
+scenes/1/scene = ExtResource("1_xgmys")
+
+[resource]
+tile_shape = 1
+tile_layout = 4
+tile_size = Vector2i(32, 16)
+sources/0 = SubResource("TileSetScenesCollectionSource_p63p1")

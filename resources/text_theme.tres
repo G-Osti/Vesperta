@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://blbnlsvggn0aw"]
+
+[ext_resource type="FontFile" uid="uid://dah76j5plrdbp" path="res://sprites/FontePixel.ttf" id="1_jmpbe"]
+
+[resource]
+default_font = ExtResource("1_jmpbe")
+default_font_size = 8
