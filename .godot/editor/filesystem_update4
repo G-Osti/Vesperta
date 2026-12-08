@@ -1,0 +1,5 @@
+res://scenes/main.tscn
+res://resources/tilesets/base_arena_tiles.tres
+res://resources/texturePointSmooth.gdshader
+res://scenes/condition.tscn
+res://codes/main.gd

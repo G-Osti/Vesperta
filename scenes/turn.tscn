@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://csera0yt76g0g"]
 
-[ext_resource type="Theme" uid="uid://blbnlsvggn0aw" path="res://resources/text_theme.tres" id="1_45gsn"]
-
 [node name="Turn" type="Control" unique_id=1413490449]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 3
@@ -9,15 +7,14 @@ anchors_preset = 0
 offset_right = 28.0
 offset_bottom = 28.0
 
-[node name="TextureRect" type="ColorRect" parent="." unique_id=6239215]
+[node name="Border" type="TextureRect" parent="." unique_id=1198359008]
 layout_mode = 1
 offset_right = 28.0
 offset_bottom = 28.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(0.23209421, 0.19966345, 0.24269372, 1)
 
-[node name="TextureRect2" type="ColorRect" parent="TextureRect" unique_id=1070337339]
+[node name="Icon" type="TextureRect" parent="Border" unique_id=277287688]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -32,17 +29,8 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(0.23137255, 0.2, 0.56078434, 1)
 
-[node name="Label" type="Label" parent="TextureRect" unique_id=469488686]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-theme = ExtResource("1_45gsn")
-theme_override_font_sizes/font_size = 8
-text = "Miniatura"
-
-[node name="TextureProgressBar" type="ProgressBar" parent="TextureRect" unique_id=1902628086]
+[node name="Vigor" type="TextureProgressBar" parent="Border" unique_id=1898275683]
 modulate = Color(1.353256, 0, 0, 1)
 layout_mode = 1
 anchors_preset = 12
@@ -53,4 +41,3 @@ offset_top = -4.0
 grow_horizontal = 2
 grow_vertical = 0
 value = 100.0
-show_percentage = false

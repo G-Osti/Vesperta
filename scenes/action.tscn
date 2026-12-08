@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://belpb2iexebj"]
 
-[ext_resource type="Theme" uid="uid://blbnlsvggn0aw" path="res://resources/text_theme.tres" id="1_dnasc"]
-
 [node name="Action" type="Control" unique_id=1314392458]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 3
 anchors_preset = 0
+offset_right = 28.0
+offset_bottom = 28.0
 
-[node name="TextureRect" type="ColorRect" parent="." unique_id=1712355879]
+[node name="Border" type="TextureRect" parent="." unique_id=1590825877]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 1
 anchors_preset = 15
@@ -15,10 +15,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(0, 36)
-color = Color(0.0756, 0.09128001, 0.21, 1)
 
-[node name="TextureRect2" type="ColorRect" parent="TextureRect" unique_id=1618453544]
+[node name="Icon" type="TextureRect" parent="." unique_id=1550546514]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -31,16 +29,3 @@ offset_right = 12.0
 offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(0, 36)
-color = Color(0.2, 0.24313726, 0.56078434, 1)
-
-[node name="Label" type="Label" parent="TextureRect/TextureRect2" unique_id=1830133603]
-layout_mode = 0
-offset_top = 5.0
-offset_right = 54.0
-offset_bottom = 32.0
-size_flags_horizontal = 4
-theme = ExtResource("1_dnasc")
-theme_override_font_sizes/font_size = 8
-text = "Ação
-"

@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cxd4jsksigtbn" path="res://codes/main.gd" id="1_tbgi4"]
 [ext_resource type="TileSet" uid="uid://b68aqy366mjf0" path="res://resources/tilesets/base_arena_tiles.tres" id="2_tefeu"]
 [ext_resource type="PackedScene" uid="uid://csera0yt76g0g" path="res://scenes/turn.tscn" id="3_o6xl0"]
-[ext_resource type="Theme" uid="uid://blbnlsvggn0aw" path="res://resources/text_theme.tres" id="4_tefeu"]
 [ext_resource type="PackedScene" uid="uid://c1fj3vjh1o8o2" path="res://scenes/condition.tscn" id="4_tipki"]
 [ext_resource type="PackedScene" uid="uid://belpb2iexebj" path="res://scenes/action.tscn" id="5_85g3d"]
 [ext_resource type="Shader" uid="uid://dposdddxsaux0" path="res://resources/texturePointSmooth.gdshader" id="7_o6xl0"]
@@ -46,23 +45,24 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Turns" type="Control" parent="SubViewportContainer/SubViewport/Interface" unique_id=1290495614]
+[node name="TurnsArea" type="Control" parent="SubViewportContainer/SubViewport/Interface" unique_id=2084391588]
 layout_mode = 1
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 232.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Interface/Turns" unique_id=1428251213]
-layout_mode = 0
 offset_left = 2.0
-offset_right = 73.0
+offset_right = 62.0
 offset_bottom = 220.0
 
-[node name="Row" type="Control" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer" unique_id=606370555]
+[node name="Turns" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Interface/TurnsArea" unique_id=556070893]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 220.0
+
+[node name="Collum1" type="Control" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns" unique_id=1848441594]
 custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
 
-[node name="TextureRect" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row" unique_id=158151411]
+[node name="Background" type="TextureRect" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1" unique_id=776417084]
 custom_minimum_size = Vector2(24, 0)
 layout_mode = 1
 anchors_preset = 5
@@ -72,53 +72,40 @@ offset_left = -12.0
 offset_right = 12.0
 offset_bottom = 220.0
 grow_horizontal = 2
-color = Color(0, 0, 0, 0.57254905)
 
-[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row/TextureRect" unique_id=1169833296]
+[node name="Turns" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1" unique_id=190755505]
 layout_mode = 0
-offset_top = 96.0
-offset_right = 54.0
-offset_bottom = 119.0
-size_flags_horizontal = 4
-theme = ExtResource("4_tefeu")
-theme_override_font_sizes/font_size = 8
-text = "Turnos"
-
-[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row/TextureRect" unique_id=1699786202]
-layout_mode = 0
-offset_left = -2.0
 offset_top = 2.0
-offset_right = 26.0
+offset_right = 28.0
 offset_bottom = 210.0
 theme_override_constants/separation = 2
 
-[node name="Turn" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row/TextureRect/VBoxContainer" unique_id=52837796 instance=ExtResource("3_o6xl0")]
+[node name="Turn1" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1/Turns" unique_id=1413490449 instance=ExtResource("3_o6xl0")]
 layout_mode = 2
 
-[node name="Turn2" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row/TextureRect/VBoxContainer" unique_id=2025734484 instance=ExtResource("3_o6xl0")]
+[node name="Turn2" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1/Turns" unique_id=1121362842 instance=ExtResource("3_o6xl0")]
 layout_mode = 2
 
-[node name="Turn3" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row/TextureRect/VBoxContainer" unique_id=228141999 instance=ExtResource("3_o6xl0")]
+[node name="Turn3" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1/Turns" unique_id=327296202 instance=ExtResource("3_o6xl0")]
 layout_mode = 2
 
-[node name="Turn4" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row/TextureRect/VBoxContainer" unique_id=1413490449 instance=ExtResource("3_o6xl0")]
+[node name="Turn4" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1/Turns" unique_id=1852222228 instance=ExtResource("3_o6xl0")]
 layout_mode = 2
 
-[node name="Turn5" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row/TextureRect/VBoxContainer" unique_id=343877744 instance=ExtResource("3_o6xl0")]
+[node name="Turn5" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1/Turns" unique_id=60901430 instance=ExtResource("3_o6xl0")]
 layout_mode = 2
 
-[node name="Turn6" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row/TextureRect/VBoxContainer" unique_id=632191157 instance=ExtResource("3_o6xl0")]
+[node name="Turn6" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1/Turns" unique_id=1973273381 instance=ExtResource("3_o6xl0")]
 layout_mode = 2
 
-[node name="Turn7" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row/TextureRect/VBoxContainer" unique_id=1535674034 instance=ExtResource("3_o6xl0")]
+[node name="Turn7" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1/Turns" unique_id=987687731 instance=ExtResource("3_o6xl0")]
 layout_mode = 2
 
-[node name="Row2" type="Control" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer" unique_id=369293814]
-visible = false
+[node name="Collum2" type="Control" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns" unique_id=1912051278]
 custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
 
-[node name="TextureRect" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row2" unique_id=811063842]
+[node name="Background" type="TextureRect" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2" unique_id=173565510]
 custom_minimum_size = Vector2(24, 0)
 layout_mode = 1
 anchors_preset = 5
@@ -128,75 +115,61 @@ offset_left = -12.0
 offset_right = 12.0
 offset_bottom = 220.0
 grow_horizontal = 2
-color = Color(0, 0, 0, 0.57254905)
 
-[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row2/TextureRect" unique_id=81154726]
+[node name="Turns" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2" unique_id=1894010604]
 layout_mode = 0
-offset_top = 96.0
-offset_right = 54.0
-offset_bottom = 119.0
-size_flags_horizontal = 4
-theme = ExtResource("4_tefeu")
-theme_override_font_sizes/font_size = 8
-text = "Turnos"
-
-[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row2/TextureRect" unique_id=204683750]
-layout_mode = 0
-offset_left = -2.0
 offset_top = 2.0
-offset_right = 26.0
+offset_right = 28.0
 offset_bottom = 210.0
 theme_override_constants/separation = 2
 
-[node name="Turn" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row2/TextureRect/VBoxContainer" unique_id=271216499 instance=ExtResource("3_o6xl0")]
+[node name="Turn1" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2/Turns" unique_id=2060392822 instance=ExtResource("3_o6xl0")]
 layout_mode = 2
 
-[node name="Turn2" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row2/TextureRect/VBoxContainer" unique_id=377742407 instance=ExtResource("3_o6xl0")]
+[node name="Turn2" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2/Turns" unique_id=64245033 instance=ExtResource("3_o6xl0")]
 layout_mode = 2
 
-[node name="Turn3" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row2/TextureRect/VBoxContainer" unique_id=1883150 instance=ExtResource("3_o6xl0")]
+[node name="Turn3" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2/Turns" unique_id=1179073126 instance=ExtResource("3_o6xl0")]
 layout_mode = 2
 
-[node name="Turn4" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row2/TextureRect/VBoxContainer" unique_id=1050859689 instance=ExtResource("3_o6xl0")]
+[node name="Turn4" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2/Turns" unique_id=777654108 instance=ExtResource("3_o6xl0")]
 layout_mode = 2
 
-[node name="Turn5" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row2/TextureRect/VBoxContainer" unique_id=207445810 instance=ExtResource("3_o6xl0")]
+[node name="Turn5" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2/Turns" unique_id=770236454 instance=ExtResource("3_o6xl0")]
 layout_mode = 2
 
-[node name="Turn6" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row2/TextureRect/VBoxContainer" unique_id=1135733081 instance=ExtResource("3_o6xl0")]
+[node name="Turn6" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2/Turns" unique_id=452899961 instance=ExtResource("3_o6xl0")]
 layout_mode = 2
 
-[node name="Turn7" parent="SubViewportContainer/SubViewport/Interface/Turns/HBoxContainer/Row2/TextureRect/VBoxContainer" unique_id=1331671866 instance=ExtResource("3_o6xl0")]
+[node name="Turn7" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2/Turns" unique_id=1249940395 instance=ExtResource("3_o6xl0")]
 layout_mode = 2
 
-[node name="ActiveCharacter" type="Control" parent="SubViewportContainer/SubViewport/Interface" unique_id=2132985757]
+[node name="ACArea" type="Control" parent="SubViewportContainer/SubViewport/Interface" unique_id=1869115594]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -44.0
-offset_right = 222.0
+offset_left = 2.0
+offset_top = -42.0
+offset_right = 224.0
+offset_bottom = -2.0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter" unique_id=1238866467]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 2.0
-offset_top = -50.0
-offset_right = 272.0
-offset_bottom = -2.0
+[node name="AC" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Interface/ACArea" unique_id=282391798]
+layout_mode = 0
+offset_right = 218.0
+offset_bottom = 40.0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
 theme_override_constants/separation = 0
 
-[node name="Portrait" type="Control" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer" unique_id=1498418049]
+[node name="ACPortrait" type="Control" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC" unique_id=344661846]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 
-[node name="TextureRect" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/Portrait" unique_id=802589256]
+[node name="Border" type="TextureRect" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/ACPortrait" unique_id=2089166990]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -205,9 +178,8 @@ offset_top = -36.0
 offset_right = 36.0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
-color = Color(0.16744, 0.0756, 0.21, 1)
 
-[node name="TextureRect2" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/Portrait/TextureRect" unique_id=54212609]
+[node name="Image" type="TextureRect" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/ACPortrait" unique_id=444938294]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -215,89 +187,56 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -16.0
-offset_top = -16.0
+offset_top = -14.0
 offset_right = 16.0
-offset_bottom = 16.0
+offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0, 1)
-color = Color(0.44705883, 0.2, 0.56078434, 1)
 
-[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/Portrait/TextureRect/TextureRect2" unique_id=522864739]
-layout_mode = 0
-offset_right = 54.0
-offset_bottom = 23.0
-pivot_offset_ratio = Vector2(0, 1)
-size_flags_horizontal = 4
-theme = ExtResource("4_tefeu")
-theme_override_font_sizes/font_size = 8
-text = "Retrato"
-
-[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer" unique_id=846596338]
+[node name="Bar" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC" unique_id=221687883]
 layout_mode = 2
 theme_override_constants/separation = 0
 alignment = 2
 
-[node name="Conditions" type="Control" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer" unique_id=420256887]
+[node name="Conditions" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar" unique_id=1049250350]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions" unique_id=1739957918]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 2.0
-offset_top = -8.0
-offset_right = 182.0
-grow_vertical = 0
-pivot_offset_ratio = Vector2(0, 1)
-theme_override_constants/separation = 2
-
-[node name="Condition" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=686233638 instance=ExtResource("4_tipki")]
+[node name="Condition1" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=686233638 instance=ExtResource("4_tipki")]
 layout_mode = 2
 
-[node name="Condition2" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=228727108 instance=ExtResource("4_tipki")]
+[node name="Condition2" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=1091327112 instance=ExtResource("4_tipki")]
 layout_mode = 2
 
-[node name="Condition3" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=1837639885 instance=ExtResource("4_tipki")]
+[node name="Condition3" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=833627139 instance=ExtResource("4_tipki")]
 layout_mode = 2
 
-[node name="Condition4" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=1072112865 instance=ExtResource("4_tipki")]
+[node name="Condition4" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=1195908554 instance=ExtResource("4_tipki")]
 layout_mode = 2
 
-[node name="Condition5" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=44098532 instance=ExtResource("4_tipki")]
+[node name="Condition5" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=993562783 instance=ExtResource("4_tipki")]
 layout_mode = 2
 
-[node name="Condition6" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=1458018427 instance=ExtResource("4_tipki")]
+[node name="Condition6" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=132842002 instance=ExtResource("4_tipki")]
 layout_mode = 2
 
-[node name="Condition7" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=1733993308 instance=ExtResource("4_tipki")]
+[node name="Condition7" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=973247823 instance=ExtResource("4_tipki")]
 layout_mode = 2
 
-[node name="Condition8" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=300986863 instance=ExtResource("4_tipki")]
+[node name="Condition8" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=1475442451 instance=ExtResource("4_tipki")]
 layout_mode = 2
 
-[node name="Condition9" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions/HBoxContainer" unique_id=913517077 instance=ExtResource("4_tipki")]
+[node name="Condition9" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=147124402 instance=ExtResource("4_tipki")]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Conditions" unique_id=64069796]
-layout_mode = 0
-offset_left = 18.0
-offset_top = -8.0
-offset_right = 72.0
-offset_bottom = 15.0
-pivot_offset_ratio = Vector2(0, 1)
-size_flags_horizontal = 4
-theme = ExtResource("4_tefeu")
-theme_override_font_sizes/font_size = 8
-text = "Condições"
-
-[node name="Life" type="Control" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer" unique_id=1323176747]
+[node name="Vigor" type="Control" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar" unique_id=141025718]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(182, 4)
 layout_mode = 2
 
-[node name="TextureProgressBar" type="ProgressBar" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Life" unique_id=1576708964]
+[node name="Bar" type="TextureProgressBar" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Vigor" unique_id=978522188]
 self_modulate = Color(1, 0, 0, 1)
 layout_mode = 1
 anchors_preset = 12
@@ -309,25 +248,13 @@ grow_horizontal = 2
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
 value = 100.0
-show_percentage = false
 
-[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Life" unique_id=429390552]
-layout_mode = 0
-offset_left = 2.0
-offset_top = -2.0
-offset_right = 56.0
-offset_bottom = 21.0
-pivot_offset_ratio = Vector2(0, 1)
-size_flags_horizontal = 4
-theme = ExtResource("4_tefeu")
-theme_override_font_sizes/font_size = 8
-text = "Vida"
-
-[node name="Actions" type="Control" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer" unique_id=1474578912]
+[node name="CharActions" type="Control" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar" unique_id=985469311]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 
-[node name="TextureRect" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions" unique_id=838259834]
+[node name="Background" type="TextureRect" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions" unique_id=886525768]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -335,11 +262,9 @@ anchor_bottom = 1.0
 offset_top = -28.0
 offset_right = 182.0
 grow_vertical = 0
-pivot_offset = Vector2(0, 28)
 pivot_offset_ratio = Vector2(0, 1)
-color = Color(0, 0, 0, 0.57254905)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions/TextureRect" unique_id=432188951]
+[node name="Actions" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions" unique_id=1221069461]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -351,25 +276,26 @@ grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
 theme_override_constants/separation = 2
 
-[node name="Action" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions/TextureRect/HBoxContainer" unique_id=1314392458 instance=ExtResource("5_85g3d")]
+[node name="Action1" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions/Actions" unique_id=1314392458 instance=ExtResource("5_85g3d")]
 layout_mode = 2
 
-[node name="Action2" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions/TextureRect/HBoxContainer" unique_id=1400332681 instance=ExtResource("5_85g3d")]
+[node name="Action2" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions/Actions" unique_id=1150991485 instance=ExtResource("5_85g3d")]
 layout_mode = 2
 
-[node name="Action3" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions/TextureRect/HBoxContainer" unique_id=741481236 instance=ExtResource("5_85g3d")]
+[node name="Action3" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions/Actions" unique_id=2105152894 instance=ExtResource("5_85g3d")]
 layout_mode = 2
 
-[node name="Action4" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions/TextureRect/HBoxContainer" unique_id=1366381851 instance=ExtResource("5_85g3d")]
+[node name="Action4" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions/Actions" unique_id=1616065765 instance=ExtResource("5_85g3d")]
 layout_mode = 2
 
-[node name="Action5" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions/TextureRect/HBoxContainer" unique_id=1768973816 instance=ExtResource("5_85g3d")]
+[node name="Action5" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions/Actions" unique_id=660921882 instance=ExtResource("5_85g3d")]
 layout_mode = 2
 
-[node name="Action6" parent="SubViewportContainer/SubViewport/Interface/ActiveCharacter/HBoxContainer/VBoxContainer/Actions/TextureRect/HBoxContainer" unique_id=730530202 instance=ExtResource("5_85g3d")]
+[node name="Action6" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions/Actions" unique_id=2049064818 instance=ExtResource("5_85g3d")]
 layout_mode = 2
 
 [node name="GeneralActions" type="Control" parent="SubViewportContainer/SubViewport/Interface" unique_id=1217930551]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -382,15 +308,14 @@ grow_horizontal = 0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(1, 1)
 
-[node name="Actions" type="Control" parent="SubViewportContainer/SubViewport/Interface/GeneralActions" unique_id=771695179]
-custom_minimum_size = Vector2(0, 28)
+[node name="Background" type="TextureRect" parent="SubViewportContainer/SubViewport/Interface/GeneralActions" unique_id=2056954805]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -2.0
+offset_left = -94.0
 offset_top = -30.0
 offset_right = -2.0
 offset_bottom = -2.0
@@ -398,7 +323,7 @@ grow_horizontal = 0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(1, 1)
 
-[node name="TextureRect" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/GeneralActions/Actions" unique_id=478739393]
+[node name="Actions" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Interface/GeneralActions" unique_id=862411956]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -406,32 +331,19 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -92.0
-offset_top = -28.0
-grow_horizontal = 0
-grow_vertical = 0
-pivot_offset_ratio = Vector2(1, 1)
-color = Color(0, 0, 0, 0.57254905)
-
-[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Interface/GeneralActions/Actions/TextureRect" unique_id=862411956]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -90.0
-offset_top = -28.0
-offset_right = -2.0
+offset_top = -30.0
+offset_right = -4.0
+offset_bottom = -2.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_constants/separation = 2
 alignment = 2
 
-[node name="Action" parent="SubViewportContainer/SubViewport/Interface/GeneralActions/Actions/TextureRect/HBoxContainer" unique_id=1812323675 instance=ExtResource("5_85g3d")]
+[node name="Action1" parent="SubViewportContainer/SubViewport/Interface/GeneralActions/Actions" unique_id=1812323675 instance=ExtResource("5_85g3d")]
 layout_mode = 2
 
-[node name="Action2" parent="SubViewportContainer/SubViewport/Interface/GeneralActions/Actions/TextureRect/HBoxContainer" unique_id=493984106 instance=ExtResource("5_85g3d")]
+[node name="Action2" parent="SubViewportContainer/SubViewport/Interface/GeneralActions/Actions" unique_id=493984106 instance=ExtResource("5_85g3d")]
 layout_mode = 2
 
-[node name="Action3" parent="SubViewportContainer/SubViewport/Interface/GeneralActions/Actions/TextureRect/HBoxContainer" unique_id=188575327 instance=ExtResource("5_85g3d")]
+[node name="Action3" parent="SubViewportContainer/SubViewport/Interface/GeneralActions/Actions" unique_id=188575327 instance=ExtResource("5_85g3d")]
 layout_mode = 2

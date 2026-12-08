@@ -1,23 +1,13 @@
 [gd_scene format=3 uid="uid://c1fj3vjh1o8o2"]
 
-[ext_resource type="Theme" uid="uid://blbnlsvggn0aw" path="res://resources/text_theme.tres" id="1_se4ot"]
-
 [node name="Condition" type="Control" unique_id=686233638]
 custom_minimum_size = Vector2(8, 8)
 layout_mode = 3
 anchors_preset = 0
 
-[node name="TextureRect" type="ColorRect" parent="." unique_id=1136849268]
+[node name="Icon" type="TextureRect" parent="." unique_id=2018655182]
 layout_mode = 1
 offset_right = 8.0
 offset_bottom = 8.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(0.66, 0.58190006, 0.19140002, 1)
-
-[node name="Label" type="Label" parent="TextureRect" unique_id=67960704]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-theme = ExtResource("1_se4ot")
-text = "C"
