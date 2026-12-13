@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cxd4jsksigtbn" path="res://codes/main.gd" id="1_tbgi4"]
 [ext_resource type="TileSet" uid="uid://b68aqy366mjf0" path="res://resources/tilesets/base_arena_tiles.tres" id="2_tefeu"]
 [ext_resource type="PackedScene" uid="uid://csera0yt76g0g" path="res://scenes/turn.tscn" id="3_o6xl0"]
-[ext_resource type="PackedScene" uid="uid://c1fj3vjh1o8o2" path="res://scenes/condition.tscn" id="4_tipki"]
+[ext_resource type="Script" uid="uid://c7bday8m1xj51" path="res://character.gd" id="4_tefeu"]
 [ext_resource type="PackedScene" uid="uid://belpb2iexebj" path="res://scenes/action.tscn" id="5_85g3d"]
 [ext_resource type="Shader" uid="uid://dposdddxsaux0" path="res://resources/texturePointSmooth.gdshader" id="7_o6xl0"]
 
@@ -32,9 +32,49 @@ unique_name_in_owner = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="SubViewportContainer/SubViewport/Arena" unique_id=440477859]
 y_sort_enabled = true
-position = Vector2(239, 28.5)
-tile_map_data = PackedByteArray("AADz/wAAAAAAAAAAAQDz/wEAAAAAAAAAAQDz/wIAAAAAAAAAAQDz/wMAAAAAAAAAAQDz/wQAAAAAAAAAAQDz/wUAAAAAAAAAAQDz/wYAAAAAAAAAAQDz/wcAAAAAAAAAAQDz/wgAAAAAAAAAAQDz/wkAAAAAAAAAAQDz/woAAAAAAAAAAQDz/wsAAAAAAAAAAQDz/wwAAAAAAAAAAQDz/w0AAAAAAAAAAQD0/wAAAAAAAAAAAQD0/wEAAAAAAAAAAQD0/wIAAAAAAAAAAQD0/wMAAAAAAAAAAQD0/wQAAAAAAAAAAQD0/wUAAAAAAAAAAQD0/wYAAAAAAAAAAQD0/wcAAAAAAAAAAQD0/wgAAAAAAAAAAQD0/wkAAAAAAAAAAQD0/woAAAAAAAAAAQD0/wsAAAAAAAAAAQD0/wwAAAAAAAAAAQD0/w0AAAAAAAAAAQD1/wAAAAAAAAAAAQD1/wEAAAAAAAAAAQD1/wIAAAAAAAAAAQD1/wMAAAAAAAAAAQD1/wQAAAAAAAAAAQD1/wUAAAAAAAAAAQD1/wYAAAAAAAAAAQD1/wcAAAAAAAAAAQD1/wgAAAAAAAAAAQD1/wkAAAAAAAAAAQD1/woAAAAAAAAAAQD1/wsAAAAAAAAAAQD1/wwAAAAAAAAAAQD1/w0AAAAAAAAAAQD2/wAAAAAAAAAAAQD2/wEAAAAAAAAAAQD2/wIAAAAAAAAAAQD2/wMAAAAAAAAAAQD2/wQAAAAAAAAAAQD2/wUAAAAAAAAAAQD2/wYAAAAAAAAAAQD2/wcAAAAAAAAAAQD2/wgAAAAAAAAAAQD2/wkAAAAAAAAAAQD2/woAAAAAAAAAAQD2/wsAAAAAAAAAAQD2/wwAAAAAAAAAAQD2/w0AAAAAAAAAAQD3/wAAAAAAAAAAAQD3/wEAAAAAAAAAAQD3/wIAAAAAAAAAAQD3/wMAAAAAAAAAAQD3/wQAAAAAAAAAAQD3/wUAAAAAAAAAAQD3/wYAAAAAAAAAAQD3/wcAAAAAAAAAAQD3/wgAAAAAAAAAAQD3/wkAAAAAAAAAAQD3/woAAAAAAAAAAQD3/wsAAAAAAAAAAQD3/wwAAAAAAAAAAQD3/w0AAAAAAAAAAQD4/wAAAAAAAAAAAQD4/wEAAAAAAAAAAQD4/wIAAAAAAAAAAQD4/wMAAAAAAAAAAQD4/wQAAAAAAAAAAQD4/wUAAAAAAAAAAQD4/wYAAAAAAAAAAQD4/wcAAAAAAAAAAQD4/wgAAAAAAAAAAQD4/wkAAAAAAAAAAQD4/woAAAAAAAAAAQD4/wsAAAAAAAAAAQD4/wwAAAAAAAAAAQD4/w0AAAAAAAAAAQD5/wAAAAAAAAAAAQD5/wEAAAAAAAAAAQD5/wIAAAAAAAAAAQD5/wMAAAAAAAAAAQD5/wQAAAAAAAAAAQD5/wUAAAAAAAAAAQD5/wYAAAAAAAAAAQD5/wcAAAAAAAAAAQD5/wgAAAAAAAAAAQD5/wkAAAAAAAAAAQD5/woAAAAAAAAAAQD5/wsAAAAAAAAAAQD5/wwAAAAAAAAAAQD5/w0AAAAAAAAAAQD6/wAAAAAAAAAAAQD6/wEAAAAAAAAAAQD6/wIAAAAAAAAAAQD6/wMAAAAAAAAAAQD6/wQAAAAAAAAAAQD6/wUAAAAAAAAAAQD6/wYAAAAAAAAAAQD6/wcAAAAAAAAAAQD6/wgAAAAAAAAAAQD6/wkAAAAAAAAAAQD6/woAAAAAAAAAAQD6/wsAAAAAAAAAAQD6/wwAAAAAAAAAAQD6/w0AAAAAAAAAAQD7/wAAAAAAAAAAAQD7/wEAAAAAAAAAAQD7/wIAAAAAAAAAAQD7/wMAAAAAAAAAAQD7/wQAAAAAAAAAAQD7/wUAAAAAAAAAAQD7/wYAAAAAAAAAAQD7/wcAAAAAAAAAAQD7/wgAAAAAAAAAAQD7/wkAAAAAAAAAAQD7/woAAAAAAAAAAQD7/wsAAAAAAAAAAQD7/wwAAAAAAAAAAQD7/w0AAAAAAAAAAQD8/wAAAAAAAAAAAQD8/wEAAAAAAAAAAQD8/wIAAAAAAAAAAQD8/wMAAAAAAAAAAQD8/wQAAAAAAAAAAQD8/wUAAAAAAAAAAQD8/wYAAAAAAAAAAQD8/wcAAAAAAAAAAQD8/wgAAAAAAAAAAQD8/wkAAAAAAAAAAQD8/woAAAAAAAAAAQD8/wsAAAAAAAAAAQD8/wwAAAAAAAAAAQD8/w0AAAAAAAAAAQD9/wAAAAAAAAAAAQD9/wEAAAAAAAAAAQD9/wIAAAAAAAAAAQD9/wMAAAAAAAAAAQD9/wQAAAAAAAAAAQD9/wUAAAAAAAAAAQD9/wYAAAAAAAAAAQD9/wcAAAAAAAAAAQD9/wgAAAAAAAAAAQD9/wkAAAAAAAAAAQD9/woAAAAAAAAAAQD9/wsAAAAAAAAAAQD9/wwAAAAAAAAAAQD9/w0AAAAAAAAAAQD+/wAAAAAAAAAAAQD+/wEAAAAAAAAAAQD+/wIAAAAAAAAAAQD+/wMAAAAAAAAAAQD+/wQAAAAAAAAAAQD+/wUAAAAAAAAAAQD+/wYAAAAAAAAAAQD+/wcAAAAAAAAAAQD+/wgAAAAAAAAAAQD+/wkAAAAAAAAAAQD+/woAAAAAAAAAAQD+/wsAAAAAAAAAAQD+/wwAAAAAAAAAAQD+/w0AAAAAAAAAAQD//wAAAAAAAAAAAQD//wEAAAAAAAAAAQD//wIAAAAAAAAAAQD//wMAAAAAAAAAAQD//wQAAAAAAAAAAQD//wUAAAAAAAAAAQD//wYAAAAAAAAAAQD//wcAAAAAAAAAAQD//wgAAAAAAAAAAQD//wkAAAAAAAAAAQD//woAAAAAAAAAAQD//wsAAAAAAAAAAQD//wwAAAAAAAAAAQD//w0AAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAAQAAAAIAAAAAAAAAAQAAAAMAAAAAAAAAAQAAAAQAAAAAAAAAAQAAAAUAAAAAAAAAAQAAAAYAAAAAAAAAAQAAAAcAAAAAAAAAAQAAAAgAAAAAAAAAAQAAAAkAAAAAAAAAAQAAAAoAAAAAAAAAAQAAAAsAAAAAAAAAAQAAAAwAAAAAAAAAAQAAAA0AAAAAAAAAAQA=")
+position = Vector2(224, 45.5)
+tile_map_data = PackedByteArray("AAD0/wEAAAAAAAAAAQD0/wIAAAAAAAAAAQD0/wMAAAAAAAAAAQD0/wQAAAAAAAAAAQD0/wUAAAAAAAAAAQD0/wYAAAAAAAAAAQD0/wcAAAAAAAAAAQD0/wgAAAAAAAAAAQD0/wkAAAAAAAAAAQD0/woAAAAAAAAAAQD0/wsAAAAAAAAAAQD0/wwAAAAAAAAAAQD1/wEAAAAAAAAAAQD1/wIAAAAAAAAAAQD1/wMAAAAAAAAAAQD1/wQAAAAAAAAAAQD1/wUAAAAAAAAAAQD1/wYAAAAAAAAAAQD1/wcAAAAAAAAAAQD1/wgAAAAAAAAAAQD1/wkAAAAAAAAAAQD1/woAAAAAAAAAAQD1/wsAAAAAAAAAAQD1/wwAAAAAAAAAAQD2/wEAAAAAAAAAAQD2/wIAAAAAAAAAAQD2/wMAAAAAAAAAAQD2/wQAAAAAAAAAAQD2/wUAAAAAAAAAAQD2/wYAAAAAAAAAAQD2/wcAAAAAAAAAAQD2/wgAAAAAAAAAAQD2/wkAAAAAAAAAAQD2/woAAAAAAAAAAQD2/wsAAAAAAAAAAQD2/wwAAAAAAAAAAQD3/wEAAAAAAAAAAQD3/wIAAAAAAAAAAQD3/wMAAAAAAAAAAQD3/wQAAAAAAAAAAQD3/wUAAAAAAAAAAQD3/wYAAAAAAAAAAQD3/wcAAAAAAAAAAQD3/wgAAAAAAAAAAQD3/wkAAAAAAAAAAQD3/woAAAAAAAAAAQD3/wsAAAAAAAAAAQD3/wwAAAAAAAAAAQD4/wEAAAAAAAAAAQD4/wIAAAAAAAAAAQD4/wMAAAAAAAAAAQD4/wQAAAAAAAAAAQD4/wUAAAAAAAAAAQD4/wYAAAAAAAAAAQD4/wcAAAAAAAAAAQD4/wgAAAAAAAAAAQD4/wkAAAAAAAAAAQD4/woAAAAAAAAAAQD4/wsAAAAAAAAAAQD4/wwAAAAAAAAAAQD5/wEAAAAAAAAAAQD5/wIAAAAAAAAAAQD5/wMAAAAAAAAAAQD5/wQAAAAAAAAAAQD5/wUAAAAAAAAAAQD5/wYAAAAAAAAAAQD5/wcAAAAAAAAAAQD5/wgAAAAAAAAAAQD5/wkAAAAAAAAAAQD5/woAAAAAAAAAAQD5/wsAAAAAAAAAAQD5/wwAAAAAAAAAAQD6/wEAAAAAAAAAAQD6/wIAAAAAAAAAAQD6/wMAAAAAAAAAAQD6/wQAAAAAAAAAAQD6/wUAAAAAAAAAAQD6/wYAAAAAAAAAAQD6/wcAAAAAAAAAAQD6/wgAAAAAAAAAAQD6/wkAAAAAAAAAAQD6/woAAAAAAAAAAQD6/wsAAAAAAAAAAQD6/wwAAAAAAAAAAQD7/wEAAAAAAAAAAQD7/wIAAAAAAAAAAQD7/wMAAAAAAAAAAQD7/wQAAAAAAAAAAQD7/wUAAAAAAAAAAQD7/wYAAAAAAAAAAQD7/wcAAAAAAAAAAQD7/wgAAAAAAAAAAQD7/wkAAAAAAAAAAQD7/woAAAAAAAAAAQD7/wsAAAAAAAAAAQD7/wwAAAAAAAAAAQD8/wEAAAAAAAAAAQD8/wIAAAAAAAAAAQD8/wMAAAAAAAAAAQD8/wQAAAAAAAAAAQD8/wUAAAAAAAAAAQD8/wYAAAAAAAAAAQD8/wcAAAAAAAAAAQD8/wgAAAAAAAAAAQD8/wkAAAAAAAAAAQD8/woAAAAAAAAAAQD8/wsAAAAAAAAAAQD8/wwAAAAAAAAAAQD9/wEAAAAAAAAAAQD9/wIAAAAAAAAAAQD9/wMAAAAAAAAAAQD9/wQAAAAAAAAAAQD9/wUAAAAAAAAAAQD9/wYAAAAAAAAAAQD9/wcAAAAAAAAAAQD9/wgAAAAAAAAAAQD9/wkAAAAAAAAAAQD9/woAAAAAAAAAAQD9/wsAAAAAAAAAAQD9/wwAAAAAAAAAAQD+/wEAAAAAAAAAAQD+/wIAAAAAAAAAAQD+/wMAAAAAAAAAAQD+/wQAAAAAAAAAAQD+/wUAAAAAAAAAAQD+/wYAAAAAAAAAAQD+/wcAAAAAAAAAAQD+/wgAAAAAAAAAAQD+/wkAAAAAAAAAAQD+/woAAAAAAAAAAQD+/wsAAAAAAAAAAQD+/wwAAAAAAAAAAQD//wEAAAAAAAAAAQD//wIAAAAAAAAAAQD//wMAAAAAAAAAAQD//wQAAAAAAAAAAQD//wUAAAAAAAAAAQD//wYAAAAAAAAAAQD//wcAAAAAAAAAAQD//wgAAAAAAAAAAQD//wkAAAAAAAAAAQD//woAAAAAAAAAAQD//wsAAAAAAAAAAQD//wwAAAAAAAAAAQAAAAIAAAAAAAAAAQAAAAMAAAAAAAAAAQAAAAQAAAAAAAAAAQAAAAUAAAAAAAAAAQAAAAYAAAAAAAAAAQAAAAcAAAAAAAAAAQAAAAgAAAAAAAAAAQAAAAkAAAAAAAAAAQAAAAoAAAAAAAAAAQAAAAsAAAAAAAAAAQAAAAwAAAAAAAAAAQD0/wAAAAAAAAAAAQD1/wAAAAAAAAAAAQD2/wAAAAAAAAAAAQD3/wAAAAAAAAAAAQD4/wAAAAAAAAAAAQD5/wAAAAAAAAAAAQD6/wAAAAAAAAAAAQD7/wAAAAAAAAAAAQD8/wAAAAAAAAAAAQD9/wAAAAAAAAAAAQD+/wAAAAAAAAAAAQD//wAAAAAAAAAAAQAAAAEAAAAAAAAAAQAAAAAAAAAAAAAAAQA=")
 tile_set = ExtResource("2_tefeu")
+
+[node name="Characters" type="Node2D" parent="SubViewportContainer/SubViewport/Arena" unique_id=851478758]
+
+[node name="Character" type="Node2D" parent="SubViewportContainer/SubViewport/Arena/Characters" unique_id=2013732215]
+position = Vector2(192, 209)
+script = ExtResource("4_tefeu")
+
+[node name="Visuals" type="Node2D" parent="SubViewportContainer/SubViewport/Arena/Characters/Character" unique_id=470855853]
+
+[node name="Head" type="Sprite2D" parent="SubViewportContainer/SubViewport/Arena/Characters/Character/Visuals" unique_id=274779748]
+
+[node name="Hair" type="Sprite2D" parent="SubViewportContainer/SubViewport/Arena/Characters/Character/Visuals" unique_id=986382278]
+
+[node name="Torso" type="Sprite2D" parent="SubViewportContainer/SubViewport/Arena/Characters/Character/Visuals" unique_id=668054773]
+
+[node name="Arms" type="Sprite2D" parent="SubViewportContainer/SubViewport/Arena/Characters/Character/Visuals" unique_id=1305355080]
+
+[node name="Legs" type="Sprite2D" parent="SubViewportContainer/SubViewport/Arena/Characters/Character/Visuals" unique_id=1610298834]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="SubViewportContainer/SubViewport/Arena/Characters/Character" unique_id=1512013551]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer/SubViewport/Arena/Characters/Character/SubViewportContainer" unique_id=1413606133]
+handle_input_locally = false
+size = Vector2i(20, 10)
+render_target_update_mode = 0
+
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport/Arena/Characters/Character/SubViewportContainer/SubViewport" unique_id=305775901]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect48" type="ColorRect" parent="SubViewportContainer/SubViewport/Arena/Characters/Character/SubViewportContainer/SubViewport/Control" unique_id=621433687]
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 4.0
+color = Color(0.39, 0, 0, 0.5647059)
 
 [node name="Interface" type="Control" parent="SubViewportContainer/SubViewport" unique_id=1601824181]
 unique_name_in_owner = true
@@ -45,254 +85,125 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TurnsArea" type="Control" parent="SubViewportContainer/SubViewport/Interface" unique_id=2084391588]
+[node name="Turns" type="Control" parent="SubViewportContainer/SubViewport/Interface" unique_id=2084391588]
 layout_mode = 1
-anchors_preset = 0
-offset_left = 2.0
-offset_right = 62.0
-offset_bottom = 220.0
-
-[node name="Turns" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Interface/TurnsArea" unique_id=556070893]
-unique_name_in_owner = true
-layout_mode = 0
-offset_right = 28.0
-offset_bottom = 220.0
-
-[node name="Collum1" type="Control" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns" unique_id=1848441594]
-custom_minimum_size = Vector2(28, 0)
-layout_mode = 2
-
-[node name="Background" type="TextureRect" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1" unique_id=776417084]
-custom_minimum_size = Vector2(24, 0)
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -12.0
-offset_right = 12.0
-offset_bottom = 220.0
-grow_horizontal = 2
-
-[node name="Turns" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1" unique_id=190755505]
-layout_mode = 0
-offset_top = 2.0
-offset_right = 28.0
-offset_bottom = 210.0
-theme_override_constants/separation = 2
-
-[node name="Turn1" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1/Turns" unique_id=1413490449 instance=ExtResource("3_o6xl0")]
-layout_mode = 2
-
-[node name="Turn2" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1/Turns" unique_id=1121362842 instance=ExtResource("3_o6xl0")]
-layout_mode = 2
-
-[node name="Turn3" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1/Turns" unique_id=327296202 instance=ExtResource("3_o6xl0")]
-layout_mode = 2
-
-[node name="Turn4" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1/Turns" unique_id=1852222228 instance=ExtResource("3_o6xl0")]
-layout_mode = 2
-
-[node name="Turn5" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1/Turns" unique_id=60901430 instance=ExtResource("3_o6xl0")]
-layout_mode = 2
-
-[node name="Turn6" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1/Turns" unique_id=1973273381 instance=ExtResource("3_o6xl0")]
-layout_mode = 2
-
-[node name="Turn7" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum1/Turns" unique_id=987687731 instance=ExtResource("3_o6xl0")]
-layout_mode = 2
-
-[node name="Collum2" type="Control" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns" unique_id=1912051278]
-custom_minimum_size = Vector2(28, 0)
-layout_mode = 2
-
-[node name="Background" type="TextureRect" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2" unique_id=173565510]
-custom_minimum_size = Vector2(24, 0)
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -12.0
-offset_right = 12.0
-offset_bottom = 220.0
-grow_horizontal = 2
-
-[node name="Turns" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2" unique_id=1894010604]
-layout_mode = 0
-offset_top = 2.0
-offset_right = 28.0
-offset_bottom = 210.0
-theme_override_constants/separation = 2
-
-[node name="Turn1" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2/Turns" unique_id=2060392822 instance=ExtResource("3_o6xl0")]
-layout_mode = 2
-
-[node name="Turn2" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2/Turns" unique_id=64245033 instance=ExtResource("3_o6xl0")]
-layout_mode = 2
-
-[node name="Turn3" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2/Turns" unique_id=1179073126 instance=ExtResource("3_o6xl0")]
-layout_mode = 2
-
-[node name="Turn4" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2/Turns" unique_id=777654108 instance=ExtResource("3_o6xl0")]
-layout_mode = 2
-
-[node name="Turn5" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2/Turns" unique_id=770236454 instance=ExtResource("3_o6xl0")]
-layout_mode = 2
-
-[node name="Turn6" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2/Turns" unique_id=452899961 instance=ExtResource("3_o6xl0")]
-layout_mode = 2
-
-[node name="Turn7" parent="SubViewportContainer/SubViewport/Interface/TurnsArea/Turns/Collum2/Turns" unique_id=1249940395 instance=ExtResource("3_o6xl0")]
-layout_mode = 2
-
-[node name="ACArea" type="Control" parent="SubViewportContainer/SubViewport/Interface" unique_id=1869115594]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 2.0
-offset_top = -42.0
-offset_right = 224.0
-offset_bottom = -2.0
-grow_vertical = 0
-pivot_offset_ratio = Vector2(0, 1)
-
-[node name="AC" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Interface/ACArea" unique_id=282391798]
-layout_mode = 0
-offset_right = 218.0
-offset_bottom = 40.0
-grow_vertical = 0
-pivot_offset_ratio = Vector2(0, 1)
-theme_override_constants/separation = 0
-
-[node name="ACPortrait" type="Control" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC" unique_id=344661846]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Border" type="TextureRect" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/ACPortrait" unique_id=2089166990]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -36.0
-offset_right = 36.0
-grow_vertical = 0
-pivot_offset_ratio = Vector2(0, 1)
-
-[node name="Image" type="TextureRect" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/ACPortrait" unique_id=444938294]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -16.0
-offset_top = -14.0
-offset_right = 16.0
-offset_bottom = 18.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0, 1)
-
-[node name="Bar" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC" unique_id=221687883]
-layout_mode = 2
-theme_override_constants/separation = 0
-alignment = 2
-
-[node name="Conditions" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar" unique_id=1049250350]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 8)
-layout_mode = 2
-
-[node name="Condition1" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=686233638 instance=ExtResource("4_tipki")]
-layout_mode = 2
-
-[node name="Condition2" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=1091327112 instance=ExtResource("4_tipki")]
-layout_mode = 2
-
-[node name="Condition3" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=833627139 instance=ExtResource("4_tipki")]
-layout_mode = 2
-
-[node name="Condition4" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=1195908554 instance=ExtResource("4_tipki")]
-layout_mode = 2
-
-[node name="Condition5" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=993562783 instance=ExtResource("4_tipki")]
-layout_mode = 2
-
-[node name="Condition6" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=132842002 instance=ExtResource("4_tipki")]
-layout_mode = 2
-
-[node name="Condition7" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=973247823 instance=ExtResource("4_tipki")]
-layout_mode = 2
-
-[node name="Condition8" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=1475442451 instance=ExtResource("4_tipki")]
-layout_mode = 2
-
-[node name="Condition9" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Conditions" unique_id=147124402 instance=ExtResource("4_tipki")]
-layout_mode = 2
-
-[node name="Vigor" type="Control" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar" unique_id=141025718]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(182, 4)
-layout_mode = 2
-
-[node name="Bar" type="TextureProgressBar" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/Vigor" unique_id=978522188]
-self_modulate = Color(1, 0, 0, 1)
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -4.0
 grow_horizontal = 2
-grow_vertical = 0
-pivot_offset_ratio = Vector2(0, 1)
-value = 100.0
 
-[node name="CharActions" type="Control" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar" unique_id=985469311]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 28)
-layout_mode = 2
+[node name="Background" type="TextureRect" parent="SubViewportContainer/SubViewport/Interface/Turns" unique_id=358646261]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_top = 2.0
+offset_right = 240.0
+offset_bottom = 24.0
+grow_horizontal = 2
 
-[node name="Background" type="TextureRect" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions" unique_id=886525768]
+[node name="Turn1" parent="SubViewportContainer/SubViewport/Interface/Turns" unique_id=1413490449 instance=ExtResource("3_o6xl0")]
+layout_mode = 0
+offset_top = 2.0
+offset_bottom = 30.0
+
+[node name="Turn2" parent="SubViewportContainer/SubViewport/Interface/Turns" unique_id=1121362842 instance=ExtResource("3_o6xl0")]
+layout_mode = 0
+offset_top = 2.0
+offset_bottom = 30.0
+
+[node name="Turn3" parent="SubViewportContainer/SubViewport/Interface/Turns" unique_id=327296202 instance=ExtResource("3_o6xl0")]
+layout_mode = 0
+offset_top = 2.0
+offset_bottom = 30.0
+
+[node name="Turn4" parent="SubViewportContainer/SubViewport/Interface/Turns" unique_id=1852222228 instance=ExtResource("3_o6xl0")]
+layout_mode = 0
+offset_top = 2.0
+offset_bottom = 30.0
+
+[node name="Turn5" parent="SubViewportContainer/SubViewport/Interface/Turns" unique_id=60901430 instance=ExtResource("3_o6xl0")]
+layout_mode = 0
+offset_top = 2.0
+offset_bottom = 30.0
+
+[node name="Turn6" parent="SubViewportContainer/SubViewport/Interface/Turns" unique_id=1973273381 instance=ExtResource("3_o6xl0")]
+layout_mode = 0
+offset_top = 2.0
+offset_bottom = 30.0
+
+[node name="Turn7" parent="SubViewportContainer/SubViewport/Interface/Turns" unique_id=987687731 instance=ExtResource("3_o6xl0")]
+layout_mode = 0
+offset_top = 2.0
+offset_bottom = 30.0
+
+[node name="Turn8" parent="SubViewportContainer/SubViewport/Interface/Turns" unique_id=74269360 instance=ExtResource("3_o6xl0")]
+layout_mode = 0
+offset_top = 2.0
+offset_bottom = 30.0
+
+[node name="Turn9" parent="SubViewportContainer/SubViewport/Interface/Turns" unique_id=1572234531 instance=ExtResource("3_o6xl0")]
+layout_mode = 0
+offset_top = 2.0
+offset_bottom = 30.0
+
+[node name="Actions" type="Control" parent="SubViewportContainer/SubViewport/Interface" unique_id=1869115594]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -28.0
-offset_right = 182.0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
 
-[node name="Actions" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions" unique_id=1221069461]
+[node name="Background" type="TextureRect" parent="SubViewportContainer/SubViewport/Interface/Actions" unique_id=292018736]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="Action1" parent="SubViewportContainer/SubViewport/Interface/Actions" unique_id=1314392458 instance=ExtResource("5_85g3d")]
+layout_mode = 0
 offset_left = 2.0
-offset_top = -28.0
-offset_right = 182.0
-grow_vertical = 0
-pivot_offset_ratio = Vector2(0, 1)
-theme_override_constants/separation = 2
+offset_top = 12.0
+offset_right = 30.0
+offset_bottom = 40.0
 
-[node name="Action1" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions/Actions" unique_id=1314392458 instance=ExtResource("5_85g3d")]
-layout_mode = 2
+[node name="Action2" parent="SubViewportContainer/SubViewport/Interface/Actions" unique_id=1150991485 instance=ExtResource("5_85g3d")]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 12.0
+offset_right = 60.0
+offset_bottom = 40.0
 
-[node name="Action2" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions/Actions" unique_id=1150991485 instance=ExtResource("5_85g3d")]
-layout_mode = 2
+[node name="Action3" parent="SubViewportContainer/SubViewport/Interface/Actions" unique_id=2105152894 instance=ExtResource("5_85g3d")]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 12.0
+offset_right = 90.0
+offset_bottom = 40.0
 
-[node name="Action3" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions/Actions" unique_id=2105152894 instance=ExtResource("5_85g3d")]
-layout_mode = 2
+[node name="Action4" parent="SubViewportContainer/SubViewport/Interface/Actions" unique_id=1616065765 instance=ExtResource("5_85g3d")]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 12.0
+offset_right = 120.0
+offset_bottom = 40.0
 
-[node name="Action4" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions/Actions" unique_id=1616065765 instance=ExtResource("5_85g3d")]
-layout_mode = 2
+[node name="Action5" parent="SubViewportContainer/SubViewport/Interface/Actions" unique_id=660921882 instance=ExtResource("5_85g3d")]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 12.0
+offset_right = 150.0
+offset_bottom = 40.0
 
-[node name="Action5" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions/Actions" unique_id=660921882 instance=ExtResource("5_85g3d")]
-layout_mode = 2
-
-[node name="Action6" parent="SubViewportContainer/SubViewport/Interface/ACArea/AC/Bar/CharActions/Actions" unique_id=2049064818 instance=ExtResource("5_85g3d")]
-layout_mode = 2
+[node name="Action6" parent="SubViewportContainer/SubViewport/Interface/Actions" unique_id=2049064818 instance=ExtResource("5_85g3d")]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 12.0
+offset_right = 180.0
+offset_bottom = 40.0
 
 [node name="GeneralActions" type="Control" parent="SubViewportContainer/SubViewport/Interface" unique_id=1217930551]
 unique_name_in_owner = true
@@ -308,42 +219,342 @@ grow_horizontal = 0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(1, 1)
 
-[node name="Background" type="TextureRect" parent="SubViewportContainer/SubViewport/Interface/GeneralActions" unique_id=2056954805]
+[node name="Background" type="TextureRect" parent="SubViewportContainer/SubViewport/Interface/GeneralActions" unique_id=583478251]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -94.0
-offset_top = -30.0
+offset_left = -100.0
+offset_top = -47.0
 offset_right = -2.0
 offset_bottom = -2.0
 grow_horizontal = 0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(1, 1)
 
-[node name="Actions" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Interface/GeneralActions" unique_id=862411956]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -92.0
-offset_top = -30.0
-offset_right = -4.0
-offset_bottom = -2.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_constants/separation = 2
-alignment = 2
+[node name="Mockup" type="Control" parent="SubViewportContainer/SubViewport/Interface" unique_id=1937520811]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="Action1" parent="SubViewportContainer/SubViewport/Interface/GeneralActions/Actions" unique_id=1812323675 instance=ExtResource("5_85g3d")]
-layout_mode = 2
+[node name="ColorRect" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1066065991]
+layout_mode = 0
+offset_left = 232.0
+offset_top = 219.0
+offset_right = 248.0
+offset_bottom = 249.0
+color = Color(0, 0, 0, 0.5647059)
 
-[node name="Action2" parent="SubViewportContainer/SubViewport/Interface/GeneralActions/Actions" unique_id=493984106 instance=ExtResource("5_85g3d")]
-layout_mode = 2
+[node name="ColorRect2" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1313171377]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 179.0
+offset_right = 200.0
+offset_bottom = 209.0
+color = Color(0, 0, 0, 0.5647059)
 
-[node name="Action3" parent="SubViewportContainer/SubViewport/Interface/GeneralActions/Actions" unique_id=188575327 instance=ExtResource("5_85g3d")]
-layout_mode = 2
+[node name="ColorRect11" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=758403703]
+layout_mode = 0
+offset_left = 232.0
+offset_top = 27.0
+offset_right = 248.0
+offset_bottom = 57.0
+color = Color(0, 0, 0, 0.5647059)
+
+[node name="ColorRect3" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1269979724]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 234.0
+offset_right = 36.0
+offset_bottom = 266.0
+color = Color(0.195, 0, 0.39, 0.5647059)
+
+[node name="ColorRect7" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=514647581]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 216.0
+offset_right = 20.0
+offset_bottom = 232.0
+color = Color(0.195, 0, 0.39, 0.5647059)
+
+[node name="ColorRect21" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=2057257492]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 3.0
+offset_right = 250.0
+offset_bottom = 23.0
+color = Color(0.39, 0, 0.30549997, 0.5647059)
+
+[node name="ColorRect22" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1919028818]
+layout_mode = 0
+offset_left = 232.0
+offset_top = 5.0
+offset_right = 248.0
+offset_bottom = 21.0
+color = Color(0, 0, 0, 0.5647059)
+
+[node name="ColorRect23" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=2079116831]
+layout_mode = 0
+offset_left = 252.0
+offset_top = 3.0
+offset_right = 272.0
+offset_bottom = 23.0
+color = Color(0.39, 0, 0.30549997, 0.5647059)
+
+[node name="ColorRect45" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=803813030]
+layout_mode = 0
+offset_left = 249.0
+offset_top = 27.0
+offset_right = 269.0
+offset_bottom = 31.0
+color = Color(0.39, 0, 0, 0.5647059)
+
+[node name="ColorRect46" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=42812868]
+layout_mode = 0
+offset_left = 249.0
+offset_top = 32.0
+offset_right = 253.0
+offset_bottom = 36.0
+color = Color(0.38349998, 0.39, 0, 0.5647059)
+
+[node name="ColorRect48" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=712485057]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 179.0
+offset_right = 221.0
+offset_bottom = 183.0
+color = Color(0.39, 0, 0, 0.5647059)
+
+[node name="ColorRect50" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1357936019]
+layout_mode = 0
+offset_left = 249.0
+offset_top = 219.0
+offset_right = 269.0
+offset_bottom = 223.0
+color = Color(0.39, 0, 0, 0.5647059)
+
+[node name="ColorRect49" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=865391354]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 184.0
+offset_right = 205.0
+offset_bottom = 188.0
+color = Color(0.38349998, 0.39, 0, 0.5647059)
+
+[node name="ColorRect47" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1122318636]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 32.0
+offset_right = 258.0
+offset_bottom = 36.0
+color = Color(0.38349998, 0.39, 0, 0.5647059)
+
+[node name="ColorRect26" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1997069429]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 5.0
+offset_right = 270.0
+offset_bottom = 21.0
+color = Color(0, 0, 0, 0.5647059)
+
+[node name="ColorRect27" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=334284180]
+layout_mode = 0
+offset_left = 274.0
+offset_top = 3.0
+offset_right = 294.0
+offset_bottom = 23.0
+color = Color(0.39, 0, 0.30549997, 0.5647059)
+
+[node name="ColorRect28" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=938430925]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 5.0
+offset_right = 292.0
+offset_bottom = 21.0
+color = Color(0, 0, 0, 0.5647059)
+
+[node name="ColorRect29" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=313646486]
+layout_mode = 0
+offset_left = 296.0
+offset_top = 3.0
+offset_right = 316.0
+offset_bottom = 23.0
+color = Color(0.39, 0, 0.30549997, 0.5647059)
+
+[node name="ColorRect30" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=654955983]
+layout_mode = 0
+offset_left = 298.0
+offset_top = 5.0
+offset_right = 314.0
+offset_bottom = 21.0
+color = Color(0, 0, 0, 0.5647059)
+
+[node name="ColorRect31" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=2041647855]
+layout_mode = 0
+offset_left = 318.0
+offset_top = 3.0
+offset_right = 338.0
+offset_bottom = 23.0
+color = Color(0.39, 0, 0.30549997, 0.5647059)
+
+[node name="ColorRect32" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1001439278]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 5.0
+offset_right = 336.0
+offset_bottom = 21.0
+color = Color(0, 0, 0, 0.5647059)
+
+[node name="ColorRect33" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1324705479]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 3.0
+offset_right = 360.0
+offset_bottom = 23.0
+color = Color(0.39, 0, 0.30549997, 0.5647059)
+
+[node name="ColorRect34" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=243211168]
+layout_mode = 0
+offset_left = 342.0
+offset_top = 5.0
+offset_right = 358.0
+offset_bottom = 21.0
+color = Color(0, 0, 0, 0.5647059)
+
+[node name="ColorRect35" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1870213184]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 3.0
+offset_right = 140.0
+offset_bottom = 23.0
+color = Color(0.39, 0, 0.30549997, 0.5647059)
+
+[node name="ColorRect36" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=506212058]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 5.0
+offset_right = 138.0
+offset_bottom = 21.0
+color = Color(0, 0, 0, 0.5647059)
+
+[node name="ColorRect37" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1575280458]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 3.0
+offset_right = 162.0
+offset_bottom = 23.0
+color = Color(0.39, 0, 0.30549997, 0.5647059)
+
+[node name="ColorRect38" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=866644707]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 5.0
+offset_right = 160.0
+offset_bottom = 21.0
+color = Color(0, 0, 0, 0.5647059)
+
+[node name="ColorRect39" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=858236447]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 3.0
+offset_right = 184.0
+offset_bottom = 23.0
+color = Color(0.39, 0, 0.30549997, 0.5647059)
+
+[node name="ColorRect40" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1391529621]
+layout_mode = 0
+offset_left = 166.0
+offset_top = 5.0
+offset_right = 182.0
+offset_bottom = 21.0
+color = Color(0, 0, 0, 0.5647059)
+
+[node name="ColorRect41" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=847120969]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 3.0
+offset_right = 206.0
+offset_bottom = 23.0
+color = Color(0.39, 0, 0.30549997, 0.5647059)
+
+[node name="ColorRect42" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1852490750]
+layout_mode = 0
+offset_left = 188.0
+offset_top = 5.0
+offset_right = 204.0
+offset_bottom = 21.0
+color = Color(0, 0, 0, 0.5647059)
+
+[node name="ColorRect43" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=595961248]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 3.0
+offset_right = 228.0
+offset_bottom = 23.0
+color = Color(0.39, 0, 0.30549997, 0.5647059)
+
+[node name="ColorRect44" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=201910640]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 5.0
+offset_right = 226.0
+offset_bottom = 21.0
+color = Color(0, 0, 0, 0.5647059)
+
+[node name="ColorRect8" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=811139499]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 216.0
+offset_right = 38.0
+offset_bottom = 232.0
+color = Color(0.195, 0, 0.39, 0.5647059)
+
+[node name="ColorRect9" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1218572405]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 216.0
+offset_right = 56.0
+offset_bottom = 232.0
+color = Color(0.195, 0, 0.39, 0.5647059)
+
+[node name="ColorRect4" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=109203697]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 234.0
+offset_right = 70.0
+offset_bottom = 266.0
+color = Color(0.195, 0, 0.39, 0.5647059)
+
+[node name="ColorRect5" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1551731926]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 234.0
+offset_right = 104.0
+offset_bottom = 266.0
+color = Color(0.195, 0, 0.39, 0.5647059)
+
+[node name="ColorRect6" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1641247976]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 234.0
+offset_right = 138.0
+offset_bottom = 266.0
+color = Color(0.195, 0, 0.39, 0.5647059)
+
+[node name="ColorRect24" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=326702085]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 223.0
+offset_right = 476.0
+offset_bottom = 266.0
+color = Color(0, 0.07800002, 0.39, 0.5647059)
+
+[node name="ColorRect25" type="ColorRect" parent="SubViewportContainer/SubViewport/Interface/Mockup" unique_id=1401519349]
+layout_mode = 0
+offset_left = 382.0
+offset_top = 225.0
+offset_right = 414.0
+offset_bottom = 264.0
+color = Color(0, 0, 0, 0.5647059)

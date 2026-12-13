@@ -1,5 +1,8 @@
+res://resources/tiles/tile.tscn
+res://scenes/action.tscn
+res://scenes/condition.tscn
 res://scenes/main.tscn
 res://resources/tilesets/base_arena_tiles.tres
+res://scenes/turn.tscn
+res://resources/text_theme.tres
 res://resources/texturePointSmooth.gdshader
-res://scenes/condition.tscn
-res://codes/main.gd

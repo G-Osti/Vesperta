@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://n4idm5hgacqx"]
 
+[ext_resource type="Script" uid="uid://dndiibbdj2n07" path="res://tile.gd" id="1_55yd1"]
 [ext_resource type="Texture2D" uid="uid://bsbklsjv8i3kn" path="res://sprites/tiles/TileBlock.png" id="1_ahflo"]
 
 [node name="Tile" type="Node2D" unique_id=508742323]
 y_sort_enabled = true
+script = ExtResource("1_55yd1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2035061516]
 texture = ExtResource("1_ahflo")
